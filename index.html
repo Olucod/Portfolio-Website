@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script>try{if(sessionStorage.getItem("dotunPortfolioWelcomeSeen")==="1")document.documentElement.classList.add("welcome-seen")}catch(e){}</script>
 <style>
 :root{--navy:#101828;--blue:#4262df;--blue2:#5b7cfa;--mint:#b8f3e4;--bg:#05070c;--muted:#b3bdd2;--line:rgba(255,255,255,.13);--radius:18px}
 *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}
@@ -262,13 +263,149 @@ p{font-size:16px;line-height:1.65}
  .offer p{font-size:14.5px;line-height:1.55}
  #process .wrap{width:calc(100% - 20px)}
 }
+/* Dotun mobile spacing round 2 */
+@media(max-width:640px){
+ .hero .wrap{width:calc(100% - 56px)}
+ .offer .btn.start-project{display:flex;width:min(280px,100%);max-width:280px;margin-left:auto;margin-right:auto;justify-content:center}
+ #process .wrap{width:calc(100% - 56px)}
+ #about .wrap{width:calc(100% - 56px)}
+ #about p{font-weight:400}
+ #contact h2.title{font-size:28px;line-height:1.2}
+ #contact .sub{font-size:15px;line-height:1.55}
+ #contact .actions .btn.start-project{width:min(300px,100%);max-width:300px}
+}
+
+/* blended header + hero card colour cycle */
+header{position:fixed;left:0;right:0;top:0;background:transparent;border-bottom:1px solid transparent;color:#fff;transition:background .35s ease,border-color .35s ease,box-shadow .35s ease,color .35s ease}
+header .logo{color:#fff;transition:color .35s ease}
+header .mark{background:rgba(255,255,255,.14);color:#86efac;border:1px solid rgba(255,255,255,.35);transition:background .35s ease,color .35s ease,border-color .35s ease}
+header .links a{color:#e5edf9;transition:color .35s ease}
+header.scrolled{background:rgba(255,255,255,.97);border-bottom-color:#e2e8f0;color:var(--navy);box-shadow:0 14px 40px rgba(0,0,0,.28)}
+header.scrolled .logo{color:var(--navy)}
+header.scrolled .mark{background:var(--navy);color:var(--mint);border-color:transparent}
+header.scrolled .links a{color:#43506a}
+.hero{padding-top:182px}
+@media(max-width:640px){.hero{padding-top:128px}}
+.browser{background-image:none;animation:heroCardBg 14s ease-in-out infinite}
+.browser-top{animation:heroCardTop 14s ease-in-out infinite}
+.browser .url{animation:heroCardUrl 14s ease-in-out infinite}
+.preview small{animation:heroCardSmall 14s ease-in-out infinite}
+.preview h2{animation:heroCardTitle 14s ease-in-out infinite}
+.preview p{animation:heroCardText 14s ease-in-out infinite}
+.preview .pill{animation:heroCardPill 14s ease-in-out infinite}
+@keyframes heroCardBg{0%,22%{background-color:#ffffff;border-color:rgba(16,24,40,.16)}38%,52%{background-color:#f5deb3;border-color:rgba(120,90,40,.3)}68%,84%{background-color:#05070c;border-color:rgba(255,255,255,.2)}100%{background-color:#ffffff;border-color:rgba(16,24,40,.16)}}
+@keyframes heroCardTop{0%,22%{background-color:#f1f5f9;border-bottom-color:rgba(16,24,40,.12)}38%,52%{background-color:#f3e2c2;border-bottom-color:rgba(120,90,40,.22)}68%,84%{background-color:#0a0d14;border-bottom-color:rgba(255,255,255,.14)}100%{background-color:#f1f5f9;border-bottom-color:rgba(16,24,40,.12)}}
+@keyframes heroCardUrl{0%,22%{background-color:#fff;color:#5b6b82}38%,52%{background-color:#fffaf0;color:#5b4a2a}68%,84%{background-color:#111827;color:#b3bdd2}100%{background-color:#fff;color:#5b6b82}}
+@keyframes heroCardSmall{0%,52%{color:#314fb8}68%,84%{color:#86efac}100%{color:#314fb8}}
+@keyframes heroCardTitle{0%,52%{color:#101828}68%,84%{color:#ffffff}100%{color:#101828}}
+@keyframes heroCardText{0%,52%{color:#43506a}68%,84%{color:#cbd5e1}100%{color:#43506a}}
+@keyframes heroCardPill{0%,22%{background-color:#f8fafc;color:#101828;border-color:rgba(16,24,40,.16)}38%,52%{background-color:#fffaf0;color:#101828;border-color:rgba(120,90,40,.28)}68%,84%{background-color:#0a0d14;color:#eef2f7;border-color:rgba(255,255,255,.22)}100%{background-color:#f8fafc;color:#101828;border-color:rgba(16,24,40,.16)}}
+@media(prefers-reduced-motion:reduce){.browser,.browser-top,.browser .url,.preview small,.preview h2,.preview p,.preview .pill{animation:none}.browser{background:#f5deb3}.browser-top{background:#f3e2c2}.preview h2{color:#101828}.preview p{color:#43506a}}
+
+/* clearly moving hero stars, two drifting twinkling layers */
+.hero::before{inset:-70px;opacity:.95;background-image:radial-gradient(circle,#ffffff 1.6px,transparent 2.4px),radial-gradient(circle,#86efac 1.4px,transparent 2.2px),radial-gradient(circle,#93c5fd 1.8px,transparent 2.7px);background-size:110px 110px,160px 160px,220px 220px;background-position:0 0,55px 35px,110px 80px;animation:starDriftA 9s ease-in-out infinite alternate;will-change:transform,opacity}
+.hero::after{content:"";position:absolute;inset:-70px;z-index:-1;pointer-events:none;opacity:.8;background-image:radial-gradient(circle,#ffffff 1.2px,transparent 2px),radial-gradient(circle,#b8f3e4 1.7px,transparent 2.6px),radial-gradient(circle,#dbeafe 1.3px,transparent 2.1px);background-size:140px 140px,200px 200px,270px 270px;background-position:70px 20px,20px 95px,150px 45px;animation:starDriftB 12s ease-in-out infinite alternate;will-change:transform,opacity}
+@keyframes starDriftA{0%{transform:translate(-38px,-12px);opacity:.65}50%{opacity:1}100%{transform:translate(38px,16px);opacity:.75}}
+@keyframes starDriftB{0%{transform:translate(34px,14px);opacity:.9}50%{opacity:.5}100%{transform:translate(-34px,-16px);opacity:.85}}
+.hero.paused::before,.hero.paused::after{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.hero::before,.hero::after{animation:none}}
+/* selected work smaller intro text on mobile */
+@media(max-width:640px){
+ #work h2.title{font-size:27px;line-height:1.2}
+ #work .sub{font-size:14.5px;line-height:1.55;margin-top:12px}
+}
+
+/* Dotun mobile padding round 3: cards off the edges */
+@media(max-width:640px){
+ #services .wrap{width:calc(100% - 72px)}
+ .services{gap:32px}
+ .service{padding-left:26px;padding-right:26px}
+ #offer .wrap{width:calc(100% - 72px)}
+ .offer{padding:32px 28px}
+ #work .wrap{width:calc(100% - 64px)}
+ .carousel{margin-left:0;margin-right:0;padding-left:6px;padding-right:6px;gap:24px;scroll-padding-left:24px;scroll-padding-right:24px}
+ .carousel .card{flex-basis:min(320px,84vw)}
+}
+/* welcome splash, once per browser session */
+html.welcome-seen .welcome-splash{display:none!important}
+body.welcome-active{overflow:hidden}
+.welcome-splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;background:#000;color:#fff;text-align:center;cursor:pointer;overflow:hidden;isolation:isolate;opacity:1;visibility:visible;transition:opacity .55s ease,visibility .55s ease;animation:welcomeAutoHide 2.75s ease forwards}
+.welcome-splash::before,.welcome-splash::after{content:"";position:absolute;inset:-60px;z-index:-1;pointer-events:none;background-image:radial-gradient(circle,#fff 1.2px,transparent 2px),radial-gradient(circle,#86efac 1.1px,transparent 1.9px),radial-gradient(circle,#93c5fd 1.3px,transparent 2.1px);background-size:125px 125px,185px 185px,245px 245px;background-position:0 0,58px 42px,118px 86px;opacity:.55;animation:welcomeStars 7s ease-in-out infinite alternate}
+.welcome-splash::after{opacity:.35;background-position:72px 24px,18px 96px,152px 48px;animation-duration:9s;animation-direction:alternate-reverse}
+.welcome-splash.is-hidden{animation:none;opacity:0;visibility:hidden;pointer-events:none}
+.welcome-inner{width:min(680px,100%);display:flex;flex-direction:column;align-items:center;animation:welcomeRise .8s ease both}
+.welcome-logo{width:76px;height:76px;border-radius:22px;display:grid;place-items:center;background:#101828;border:1px solid rgba(134,239,172,.45);color:#b8f3e4;font-size:28px;font-weight:800;letter-spacing:-.03em;box-shadow:0 22px 60px rgba(34,197,94,.22);margin-bottom:30px}
+.welcome-kicker{font-family:"IBM Plex Mono",ui-monospace,monospace;color:#86efac;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;margin-bottom:16px}
+.welcome-title{font-weight:800;color:#fff;font-size:clamp(38px,7vw,68px);line-height:1.05;letter-spacing:-.04em;max-width:640px}
+.welcome-line{margin-top:18px;color:#cbd5e1;font-size:clamp(16px,2.4vw,19px);line-height:1.55}
+.welcome-loader{width:min(240px,68vw);height:4px;border-radius:999px;background:rgba(255,255,255,.16);overflow:hidden;margin-top:38px}
+.welcome-loader span{display:block;height:100%;width:100%;border-radius:inherit;background:linear-gradient(90deg,#86efac,#93c5fd);transform-origin:left;animation:welcomeLoad 2.2s ease forwards}
+.welcome-dots{display:flex;gap:8px;margin-top:18px}
+.welcome-dots i{width:8px;height:8px;border-radius:50%;background:#86efac;animation:welcomeDot .9s ease-in-out infinite}
+.welcome-dots i:nth-child(2){animation-delay:.15s;background:#b8f3e4}
+.welcome-dots i:nth-child(3){animation-delay:.3s;background:#93c5fd}
+.welcome-skip{margin-top:28px;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:rgba(255,255,255,.06);color:#fff;padding:10px 18px;font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
+.welcome-skip:hover,.welcome-skip:focus-visible{border-color:#86efac;color:#86efac;outline:none}
+@keyframes welcomeAutoHide{0%,80%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden;pointer-events:none}}
+@keyframes welcomeRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes welcomeLoad{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes welcomeDot{0%,100%{transform:translateY(0);opacity:.45}50%{transform:translateY(-6px);opacity:1}}
+@keyframes welcomeStars{from{transform:translate(-22px,-8px)}to{transform:translate(22px,10px)}}
+@media(prefers-reduced-motion:reduce){
+ .welcome-splash{animation:welcomeAutoHide .45s ease forwards;transition:opacity .25s ease,visibility .25s ease}
+ .welcome-splash::before,.welcome-splash::after,.welcome-inner,.welcome-dots i{animation:none}
+ .welcome-loader span{animation-duration:.35s}
+}
 </style>
+<noscript><style>.welcome-splash{animation:welcomeAutoHide 2.75s ease forwards}</style></noscript>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <clipPath id="notchPortrait" clipPathUnits="objectBoundingBox"><path d="M .10 0 H .42 C .54 0 .54 .16 .66 .16 H .84 Q 1 .16 1 .30 V .92 Q 1 1 .90 1 H .10 Q 0 1 0 .92 V .08 Q 0 0 .10 0 Z"/></clipPath>
 <clipPath id="notchService" clipPathUnits="objectBoundingBox"><path d="M .10 0 H .40 C .52 0 .52 .14 .64 .14 H .82 Q 1 .14 1 .27 V .90 Q 1 1 .90 1 H .10 Q 0 1 0 .90 V .10 Q 0 0 .10 0 Z"/></clipPath>
 </defs></svg>
+
+
+<div class="welcome-splash" id="welcomeSplash" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle" aria-describedby="welcomeLine">
+  <div class="welcome-inner">
+    <div class="welcome-logo" aria-hidden="true">DO</div>
+    <p class="welcome-kicker">Dotun Oluwatade</p>
+    <p class="welcome-title" id="welcomeTitle">Welcome to Dotun's portfolio</p>
+    <p class="welcome-line" id="welcomeLine">Websites that bring calls, bookings and sales</p>
+    <div class="welcome-loader" aria-hidden="true"><span></span></div>
+    <div class="welcome-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+    <button class="welcome-skip" id="welcomeSkip" type="button">Enter portfolio</button>
+  </div>
+</div>
+<script>
+(function(){
+  var splash=document.getElementById("welcomeSplash");
+  if(!splash)return;
+  var seen=false;
+  try{seen=sessionStorage.getItem("dotunPortfolioWelcomeSeen")==="1"}catch(e){}
+  if(seen){splash.remove();return}
+  document.body.classList.add("welcome-active");
+  var done=false;
+  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function hideWelcome(){
+    if(done)return;
+    done=true;
+    try{sessionStorage.setItem("dotunPortfolioWelcomeSeen","1")}catch(e){}
+    splash.classList.add("is-hidden");
+    splash.setAttribute("aria-hidden","true");
+    splash.setAttribute("inert","");
+    document.body.classList.remove("welcome-active");
+    window.setTimeout(function(){
+      if(splash.parentNode)splash.remove();
+    },reduced?300:650);
+  }
+  splash.addEventListener("click",hideWelcome);
+  splash.addEventListener("keydown",function(event){
+    if(event.key==="Escape"||event.key==="Enter"||event.key===" "){event.preventDefault();hideWelcome()}
+  });
+  window.setTimeout(hideWelcome,reduced?350:2200);
+})();
+</script>
 
 <header><nav class="wrap">
 <a class="logo" href="#home"><span class="mark">DO</span> Dotun Oluwatade</a>
