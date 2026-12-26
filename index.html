@@ -377,8 +377,45 @@ body.welcome-active{overflow:hidden}
  .portrait figcaption{padding-top:118px;background:linear-gradient(transparent,rgba(0,0,0,.38) 38%,rgba(0,0,0,.84) 70%,#000 100%)}
 }
 @media(max-width:380px){.preview-link{height:460px}}
+
+/* Dotun round 5: bigger mobile headlines, full-width offer, animated skill pills */
+@media(max-width:640px){
+ #work h2.title{font-size:35px;line-height:1.12}
+ #services h2.title{font-size:38px;line-height:1.12}
+ .offer{width:100%;max-width:100%;box-sizing:border-box}
+ .offer h2.title{font-size:34px;line-height:1.12}
+ #process h2.title{font-size:38px;line-height:1.12}
+ #contact h2.title{font-size:32px;line-height:1.15}
+}
+.tools .pill{animation:skillPillCycle 7s ease-in-out infinite}
+.tools .pill:nth-child(2){animation-delay:.7s}
+.tools .pill:nth-child(3){animation-delay:1.4s}
+.tools .pill:nth-child(4){animation-delay:2.1s}
+.tools .pill:nth-child(5){animation-delay:2.8s}
+.tools .pill:nth-child(6){animation-delay:3.5s}
+@keyframes skillPillCycle{
+ 0%,100%{background:#000;color:#eef2f7;border-color:rgba(255,255,255,.28)}
+ 25%{background:#22c55e;color:#052e16;border-color:#86efac}
+ 50%{background:#000;color:#eef2f7;border-color:rgba(255,255,255,.28)}
+ 75%{background:#fff;color:#101828;border-color:#fff}
+}
+@media(prefers-reduced-motion:reduce){
+ .tools .pill{animation:none;background:#000;color:#eef2f7}
+}
+
+.proof-row{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:30px;color:#101828;font-size:14.5px;font-weight:700}
+.proof-badge{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#16a34a;color:#fff;font-size:15px;font-weight:900;box-shadow:0 8px 20px rgba(22,163,74,.35);flex:0 0 auto}
+.proof-sep{width:1px;height:28px;background:rgba(16,24,40,.25);margin:0 2px}
+.proof-globe{font-size:22px;line-height:1}
+.country-circles{display:inline-flex;align-items:center}
+.country-circles span{display:grid;place-items:center;width:38px;height:38px;margin-left:-8px;border-radius:50%;background:#101828;color:#fff;border:2px solid #fff;font-size:10px;font-weight:900;letter-spacing:.02em}
+.country-circles span:first-child{margin-left:2px;background:#4262df}
+.country-circles span:nth-child(2){background:#16a34a}
+.country-circles span:nth-child(3){background:#0f766e}
+.country-circles span:nth-child(4){background:#101828;font-size:9px}
+@media(max-width:640px){.hero .proof-row{display:flex;justify-content:center;text-align:center;margin-top:26px;padding:0 6px}.proof-sep{display:none}}
 </style>
-<noscript><style>.welcome-splash{animation:welcomeAutoHide 2.75s ease forwards}</style></noscript>
+<noscript><style>.welcome-splash{animation:welcomeAutoHide 2.75s ease forwards}@media(max-width:640px){.hero .proof-row{display:flex!important;justify-content:center}}</style></noscript>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -440,7 +477,12 @@ body.welcome-active{overflow:hidden}
 <h1>I build websites that bring you <span class="rotate-word" id="rotateWord">calls.</span></h1>
 <p class="lead">I am Dotun, a website designer for service businesses, coaches and consultants. I build simple websites, booking pages and follow up systems that make it easy for customers to contact you and buy from you.</p>
 <div class="actions"><a class="btn hero-btn hero-primary" href="#work">See my work <span class="arrow-chip" aria-hidden="true">&#8594;</span></a><a class="btn hero-btn hero-secondary" href="#offer">Get a free homepage first <span class="arrow-chip" aria-hidden="true">&#8594;</span></a></div>
-<p class="proof"><strong>15+ websites and funnels built since 2021.</strong> Freelance on Fiverr since 2021 and Upwork since 2023.</p>
+<div class="proof proof-row" aria-label="15 plus designs built. Worked with clients across Canada, UK, US and UAE">
+<span class="proof-badge">15+</span><span class="proof-text">designs built</span>
+<span class="proof-sep" aria-hidden="true"></span>
+<span class="proof-globe" aria-hidden="true">&#127760;</span><span class="proof-text">Worked with clients across</span>
+<span class="country-circles" aria-hidden="true"><span>CA</span><span>UK</span><span>US</span><span>UAE</span></span>
+</div>
 </div>
 <div class="browser" aria-label="Example website preview">
 <div class="browser-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">yourbusiness.com</span></div>
