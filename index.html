@@ -329,7 +329,7 @@ header.scrolled .links a{color:#43506a}
 /* welcome splash, once per browser session */
 html.welcome-seen .welcome-splash{display:none!important}
 body.welcome-active{overflow:hidden}
-.welcome-splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;background:#000;color:#fff;text-align:center;cursor:pointer;overflow:hidden;isolation:isolate;opacity:1;visibility:visible;transition:opacity .55s ease,visibility .55s ease;animation:welcomeAutoHide 2.75s ease forwards}
+.welcome-splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;background:#000;color:#fff;text-align:center;cursor:pointer;overflow:hidden;isolation:isolate;opacity:1;visibility:visible;transition:opacity .55s ease,visibility .55s ease;animation:welcomeAutoHide 4.35s ease forwards}
 .welcome-splash::before,.welcome-splash::after{content:"";position:absolute;inset:-60px;z-index:-1;pointer-events:none;background-image:radial-gradient(circle,#fff 1.2px,transparent 2px),radial-gradient(circle,#86efac 1.1px,transparent 1.9px),radial-gradient(circle,#93c5fd 1.3px,transparent 2.1px);background-size:125px 125px,185px 185px,245px 245px;background-position:0 0,58px 42px,118px 86px;opacity:.55;animation:welcomeStars 7s ease-in-out infinite alternate}
 .welcome-splash::after{opacity:.35;background-position:72px 24px,18px 96px,152px 48px;animation-duration:9s;animation-direction:alternate-reverse}
 .welcome-splash.is-hidden{animation:none;opacity:0;visibility:hidden;pointer-events:none}
@@ -339,14 +339,14 @@ body.welcome-active{overflow:hidden}
 .welcome-title{font-weight:800;color:#fff;font-size:clamp(38px,7vw,68px);line-height:1.05;letter-spacing:-.04em;max-width:640px}
 .welcome-line{margin-top:18px;color:#cbd5e1;font-size:clamp(16px,2.4vw,19px);line-height:1.55}
 .welcome-loader{width:min(240px,68vw);height:4px;border-radius:999px;background:rgba(255,255,255,.16);overflow:hidden;margin-top:38px}
-.welcome-loader span{display:block;height:100%;width:100%;border-radius:inherit;background:linear-gradient(90deg,#86efac,#93c5fd);transform-origin:left;animation:welcomeLoad 2.2s ease forwards}
+.welcome-loader span{display:block;height:100%;width:100%;border-radius:inherit;background:linear-gradient(90deg,#86efac,#93c5fd);transform-origin:left;animation:welcomeLoad 3.8s ease forwards}
 .welcome-dots{display:flex;gap:8px;margin-top:18px}
 .welcome-dots i{width:8px;height:8px;border-radius:50%;background:#86efac;animation:welcomeDot .9s ease-in-out infinite}
 .welcome-dots i:nth-child(2){animation-delay:.15s;background:#b8f3e4}
 .welcome-dots i:nth-child(3){animation-delay:.3s;background:#93c5fd}
 .welcome-skip{margin-top:28px;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:rgba(255,255,255,.06);color:#fff;padding:10px 18px;font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
 .welcome-skip:hover,.welcome-skip:focus-visible{border-color:#86efac;color:#86efac;outline:none}
-@keyframes welcomeAutoHide{0%,80%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden;pointer-events:none}}
+@keyframes welcomeAutoHide{0%,87%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden;pointer-events:none}}
 @keyframes welcomeRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes welcomeLoad{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes welcomeDot{0%,100%{transform:translateY(0);opacity:.45}50%{transform:translateY(-6px);opacity:1}}
@@ -387,12 +387,12 @@ body.welcome-active{overflow:hidden}
  #process h2.title{font-size:38px;line-height:1.12}
  #contact h2.title{font-size:32px;line-height:1.15}
 }
-.tools .pill{animation:skillPillCycle 7s ease-in-out infinite}
-.tools .pill:nth-child(2){animation-delay:.7s}
-.tools .pill:nth-child(3){animation-delay:1.4s}
-.tools .pill:nth-child(4){animation-delay:2.1s}
-.tools .pill:nth-child(5){animation-delay:2.8s}
-.tools .pill:nth-child(6){animation-delay:3.5s}
+.tools .pill{animation:skillPillCycle 16s ease-in-out infinite}
+.tools .pill:nth-child(2){animation-delay:2.2s}
+.tools .pill:nth-child(3){animation-delay:4.4s}
+.tools .pill:nth-child(4){animation-delay:6.6s}
+.tools .pill:nth-child(5){animation-delay:8.8s}
+.tools .pill:nth-child(6){animation-delay:11s}
 @keyframes skillPillCycle{
  0%,100%{background:#000;color:#eef2f7;border-color:rgba(255,255,255,.28)}
  25%{background:#22c55e;color:#052e16;border-color:#86efac}
@@ -481,8 +481,11 @@ section .label{font-size:14px}
  .country-flags span{width:30px;height:30px;font-size:17px;margin-left:-6px;border-width:1.5px}
  .proof-globe{font-size:18px}
 }
-</style>
-<noscript><style>.welcome-splash{animation:welcomeAutoHide 2.75s ease forwards}@media(max-width:640px){.hero .proof-row{display:flex!important;justify-content:center}}</style></noscript>
+/* welcome slower, hero container alignment */
+.hero-grid{grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+.hero-grid>.browser{width:100%;max-width:none;justify-self:stretch;align-self:start;margin-top:0}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-grid>.browser{width:100%}}</style>
+<noscript><style>.welcome-splash{animation:welcomeAutoHide 4.35s ease forwards}@media(max-width:640px){.hero .proof-row{display:flex!important;justify-content:center}}</style></noscript>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -527,7 +530,7 @@ section .label{font-size:14px}
   splash.addEventListener("keydown",function(event){
     if(event.key==="Escape"||event.key==="Enter"||event.key===" "){event.preventDefault();hideWelcome()}
   });
-  window.setTimeout(hideWelcome,reduced?350:2200);
+  window.setTimeout(hideWelcome,reduced?350:3800);
 })();
 </script>
 
