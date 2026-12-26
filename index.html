@@ -414,6 +414,62 @@ body.welcome-active{overflow:hidden}
 .country-circles span:nth-child(3){background:#0f766e}
 .country-circles span:nth-child(4){background:#101828;font-size:9px}
 @media(max-width:640px){.hero .proof-row{display:flex;justify-content:center;text-align:center;margin-top:26px;padding:0 6px}.proof-sep{display:none}}
+
+/* What I do cards: lighter background, animated outline following stepped curve */
+.service{
+ background:linear-gradient(145deg,#18243a 0%,#111a2b 52%,#14251d 100%);
+ color:#f4f6fb;
+ animation:serviceOutlineCycle 6s ease-in-out infinite;
+ will-change:filter;
+}
+.service p{color:#c7d2e6}
+.service ul{color:#e2eaf8}
+.services .service:nth-child(2){animation-delay:1.2s}
+.services .service:nth-child(3){animation-delay:2.4s}
+@keyframes serviceOutlineCycle{
+ 0%,100%{
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.96);
+  filter:drop-shadow(0 -2px 3px rgba(255,255,255,.85)) drop-shadow(2px 0 2px rgba(255,255,255,.55)) drop-shadow(0 2px 2px rgba(255,255,255,.35)) drop-shadow(-2px 0 2px rgba(255,255,255,.35));
+ }
+ 18%{
+  box-shadow:inset 0 0 0 1.5px rgba(147,197,253,.98);
+  filter:drop-shadow(2px -2px 4px rgba(96,165,250,.95)) drop-shadow(3px 1px 3px rgba(66,98,223,.75)) drop-shadow(0 2px 2px rgba(147,197,253,.35)) drop-shadow(-2px 0 2px rgba(255,255,255,.25));
+ }
+ 38%{
+  box-shadow:inset 0 0 0 1.5px rgba(91,124,250,.98);
+  filter:drop-shadow(3px 2px 4px rgba(66,98,223,.95)) drop-shadow(0 3px 3px rgba(96,165,250,.7)) drop-shadow(-2px 0 2px rgba(147,197,253,.3)) drop-shadow(0 -2px 2px rgba(255,255,255,.25));
+ }
+ 58%{
+  box-shadow:inset 0 0 0 1.5px rgba(134,239,172,.98);
+  filter:drop-shadow(0 3px 4px rgba(34,197,94,.95)) drop-shadow(-3px 1px 3px rgba(22,163,74,.75)) drop-shadow(0 -2px 2px rgba(134,239,172,.3)) drop-shadow(2px 0 2px rgba(147,197,253,.25));
+ }
+ 78%{
+  box-shadow:inset 0 0 0 1.5px rgba(184,243,228,.98);
+  filter:drop-shadow(-3px -1px 4px rgba(134,239,172,.9)) drop-shadow(0 -3px 3px rgba(255,255,255,.65)) drop-shadow(2px 0 2px rgba(34,197,94,.3)) drop-shadow(0 2px 2px rgba(255,255,255,.3));
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .service{
+  animation:none;
+  box-shadow:inset 0 0 0 1.5px #fff;
+  filter:drop-shadow(1px 0 0 rgba(255,255,255,.9)) drop-shadow(-1px 0 0 rgba(255,255,255,.9)) drop-shadow(0 1px 0 rgba(255,255,255,.9)) drop-shadow(0 -1px 0 rgba(255,255,255,.9));
+ }
+}
+
+/* stacked hero proof, flags, larger section labels */
+.hero .proof-row{display:block!important;color:#fff;background:rgba(5,8,15,.82);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:16px 20px;width:fit-content;max-width:100%;box-shadow:0 16px 40px rgba(0,0,0,.28);backdrop-filter:blur(6px)}
+.proof-line{display:flex;align-items:center;gap:10px;color:#fff;font-size:15px;font-weight:700;line-height:1.4}
+.proof-line+.proof-line{margin-top:12px}
+.proof-text{color:#fff}
+.country-flags{display:inline-flex;align-items:center;margin-left:2px}
+.country-flags span{display:grid;place-items:center;width:38px;height:38px;margin-left:-8px;border-radius:50%;background:#fff;border:2px solid rgba(255,255,255,.9);font-size:21px;line-height:1;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.country-flags span:first-child{margin-left:0}
+section .label{font-size:14px}
+@media(max-width:640px){
+ .hero .proof-row{margin-left:auto;margin-right:auto;text-align:left}
+ .proof-line{justify-content:flex-start;flex-wrap:wrap}
+ section .label,.offer .label{font-size:13.5px}
+}
 </style>
 <noscript><style>.welcome-splash{animation:welcomeAutoHide 2.75s ease forwards}@media(max-width:640px){.hero .proof-row{display:flex!important;justify-content:center}}</style></noscript>
 </head>
@@ -477,11 +533,9 @@ body.welcome-active{overflow:hidden}
 <h1>I build websites that bring you <span class="rotate-word" id="rotateWord">calls.</span></h1>
 <p class="lead">I am Dotun, a website designer for service businesses, coaches and consultants. I build simple websites, booking pages and follow up systems that make it easy for customers to contact you and buy from you.</p>
 <div class="actions"><a class="btn hero-btn hero-primary" href="#work">See my work <span class="arrow-chip" aria-hidden="true">&#8594;</span></a><a class="btn hero-btn hero-secondary" href="#offer">Get a free homepage first <span class="arrow-chip" aria-hidden="true">&#8594;</span></a></div>
-<div class="proof proof-row" aria-label="15 plus designs built. Worked with clients across Canada, UK, US and UAE">
-<span class="proof-badge">15+</span><span class="proof-text">designs built</span>
-<span class="proof-sep" aria-hidden="true"></span>
-<span class="proof-globe" aria-hidden="true">&#127760;</span><span class="proof-text">Worked with clients across</span>
-<span class="country-circles" aria-hidden="true"><span>CA</span><span>UK</span><span>US</span><span>UAE</span></span>
+<div class="proof proof-row" aria-label="15 plus websites built. Worked with clients across Canada, UK, US and UAE">
+<div class="proof-line"><span class="proof-badge">15+</span><span class="proof-text">websites built</span></div>
+<div class="proof-line"><span class="proof-globe" aria-hidden="true">&#127760;</span><span class="proof-text">Worked with clients across</span><span class="country-flags" aria-hidden="true"><span title="Canada">&#127464;&#127462;</span><span title="UK">&#127468;&#127463;</span><span title="US">&#127482;&#127480;</span><span title="UAE">&#127462;&#127466;</span></span></div>
 </div>
 </div>
 <div class="browser" aria-label="Example website preview">
