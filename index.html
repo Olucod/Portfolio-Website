@@ -484,7 +484,18 @@ section .label{font-size:14px}
 /* welcome slower, hero container alignment */
 .hero-grid{grid-template-columns:1fr 1fr;gap:44px;align-items:start}
 .hero-grid>.browser{width:100%;max-width:none;justify-self:stretch;align-self:start;margin-top:0}
-@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-grid>.browser{width:100%}}</style>
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-grid>.browser{width:100%}}
+/* mobile hero: only image container centered */
+@media(max-width:640px){
+ .hero-grid>div:first-child{text-align:left}
+ .hero .eyebrow{margin-left:0;margin-right:auto}
+ .hero h1{text-align:left}
+ .hero .lead{margin-left:0;margin-right:0;text-align:left}
+ .hero .actions{justify-content:center;align-items:center}
+ .hero .proof-row{margin-left:auto;margin-right:auto;text-align:left}
+ .hero .proof-line{justify-content:flex-start;text-align:left}
+ .hero-grid>.browser{order:-1;width:94%;max-width:94%;margin-left:auto;margin-right:auto;justify-self:center}
+}</style>
 <noscript><style>.welcome-splash{animation:welcomeAutoHide 4.35s ease forwards}@media(max-width:640px){.hero .proof-row{display:flex!important;justify-content:center}}</style></noscript>
 </head>
 <body>
