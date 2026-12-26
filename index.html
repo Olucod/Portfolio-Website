@@ -41,6 +41,10 @@ h2.title{font-size:clamp(32px,4vw,46px);max-width:720px}.sub{color:var(--muted);
 .shot{min-height:230px;padding:28px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff}
 .shot.gutter{background:linear-gradient(145deg,#123524,#1f7a4d 58%,#8fd6ae)}
 .shot.coach{background:linear-gradient(145deg,#17130d,#6b5320 58%,#d9bd7a)}
+.shot.plumber{background:linear-gradient(145deg,#0b2a4a,#1464b8 58%,#7cc4ff)}
+.shot.booking{background:linear-gradient(145deg,#2b1245,#7b2d8b 58%,#f0a6c0)}
+.mini{background:rgba(255,255,255,.94);color:#14213d;border-radius:14px;padding:14px 16px;margin-top:16px;font-size:14px}
+.mini b{display:block;font-size:15px}.mini span{display:inline-block;background:#eef2ff;border-radius:999px;padding:4px 10px;margin:8px 6px 0 0;font-weight:700}
 .shot small{letter-spacing:.12em;font-weight:800;text-transform:uppercase}.shot h3{font-size:30px;margin-top:8px;max-width:420px}
 .card-body{padding:26px}.tag{display:inline-block;background:#eef2ff;color:#314fb8;font-weight:700;font-size:12px;padding:5px 10px;border-radius:999px;margin-bottom:12px}
 .card p{color:var(--muted)}.card ul{margin:16px 0 20px 18px;color:#344054}.card-links{display:flex;gap:18px;flex-wrap:wrap}.card-links a{color:var(--blue);font-weight:800}
@@ -84,24 +88,17 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted)}footer
 </div></div>
 
 <section id="work"><div class="wrap">
-<p class="label">Selected work</p><h2 class="title">Real pages you can open and check.</h2>
-<p class="sub">No fake client names and no made up results. These are website projects from my GitHub. Open them on your phone and see how they work.</p>
+<p class="label">Selected work</p><h2 class="title">A quick preview of my work.</h2>
+<p class="sub">No fake client names and no made up results. These previews show the kind of pages I build to bring in calls, bookings and sales.</p>
 <div class="grid">
-<article class="card">
-<div class="shot gutter"><small>Home service website</small><h3>ClearFlow Gutter Care</h3></div>
-<div class="card-body"><span class="tag">Sample website</span>
-<p>A gutter cleaning website built to turn visitors into quote requests. It explains the service in plain words and asks for the details the business needs.</p>
-<ul><li>Free quote form with postcode and property type</li><li>Services, process and common questions</li><li>Built phone first for homeowners</li></ul>
-<div class="card-links"><a href="https://olucod.github.io/Gutter-care/" target="_blank" rel="noopener">Open live sample</a><a href="https://github.com/Olucod/Gutter-care" target="_blank" rel="noopener">View on GitHub</a></div>
-</div></article>
-
-<article class="card">
-<div class="shot coach"><small>Coach website</small><h3>Extraordinary Leadership</h3></div>
-<div class="card-body"><span class="tag">Website project</span>
-<p>An executive leadership coaching website with a strong first screen, clear services, podcast and newsletter sections, and booking buttons.</p>
-<ul><li>Coaching, team and speaking services</li><li>Book a call buttons through the page</li><li>Podcast and newsletter sections</li></ul>
-<div class="card-links"><a href="https://olucod.github.io/Extraordinaryleadershipwebsite/" target="_blank" rel="noopener">Open live project</a><a href="https://github.com/Olucod/Extraordinaryleadershipwebsite" target="_blank" rel="noopener">View on GitHub</a></div>
-</div></article>
+<article class="card"><div class="shot gutter"><small>Home service website</small><h3>ClearFlow Gutter Care</h3><div class="mini"><b>Gutter cleaning, done right</b>Get a free quote in minutes<span>Free quote</span><span>Call now</span></div></div>
+<div class="card-body"><span class="tag">Sample website</span><p>A gutter cleaning website built to turn visitors into quote requests, with plain words and a simple form.</p><ul><li>Free quote form with postcode and property type</li><li>Services, process and common questions</li><li>Built phone first for homeowners</li></ul></div></article>
+<article class="card"><div class="shot coach"><small>Coach website</small><h3>Extraordinary Leadership</h3><div class="mini"><b>Lead with clarity and confidence</b>Executive coaching for leaders and teams<span>Book a call</span><span>Podcast</span></div></div>
+<div class="card-body"><span class="tag">Website project</span><p>An executive leadership coaching website with a strong first screen, clear services and booking buttons.</p><ul><li>Coaching, team and speaking services</li><li>Book a call buttons through the page</li><li>Podcast and newsletter sections</li></ul></div></article>
+<article class="card"><div class="shot plumber"><small>Home service website</small><h3>BrightFlow Plumbing</h3><div class="mini"><b>Plumbing help when you need it</b>Request a quote, we reply fast<span>Get a quote</span><span>WhatsApp</span></div></div>
+<div class="card-body"><span class="tag">Sample website</span><p>A plumbing homepage sample built free first style, so owners can see the design before they pay.</p><ul><li>Quote form that captures job details</li><li>Call and WhatsApp buttons on mobile</li><li>Trust section and service areas</li></ul></div></article>
+<article class="card"><div class="shot booking"><small>Booking page</small><h3>Quote and Booking Page</h3><div class="mini"><b>Book your appointment</b>Pick a time, we confirm by email<span>Book online</span><span>Reminders</span></div></div>
+<div class="card-body"><span class="tag">Sample page</span><p>A booking page sample for service businesses that take appointments and want fewer missed calls.</p><ul><li>Simple booking form with time choices</li><li>Automatic confirmation and reminders</li><li>Follow up email if they do not book</li></ul></div></article>
 </div></div></section>
 
 <section id="services" class="alt"><div class="wrap">
@@ -138,7 +135,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted)}footer
 <section id="contact" class="alt"><div class="wrap contact">
 <p class="label">Contact</p><h2 class="title" style="margin:auto">Want a website that brings you calls, bookings and sales?</h2>
 <p class="sub">Message me on LinkedIn. Tell me what your business does and what you want customers to do on your website. I will reply with honest next steps.</p>
-<div class="actions"><a class="btn primary" href="https://www.linkedin.com/in/dotun-oluwatade-16098a369/" target="_blank" rel="noopener">Message me on LinkedIn</a><a class="btn" href="https://github.com/Olucod" target="_blank" rel="noopener">See my GitHub</a></div>
+<div class="actions"><a class="btn primary" href="https://www.linkedin.com/in/dotun-oluwatade-16098a369/" target="_blank" rel="noopener">Message me on LinkedIn</a></div>
 </div></section>
 </main>
 <footer><div class="wrap"><span>Dotun Oluwatade. Websites, funnels and automation.</span><span>Built to bring calls, bookings and sales.</span></div></footer>
