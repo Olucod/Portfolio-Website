@@ -179,7 +179,71 @@ body,p,.links a,.logo,.btn{font-family:Inter,system-ui,sans-serif}
 .links a{font-size:14px}
 p{font-size:16px;line-height:1.65}
 .lead,.sub{font-size:18px;line-height:1.55}
-.lead{line-height:1.8}</style>
+.lead{line-height:1.8}
+/* mobile view fixes */
+@media(max-width:640px){
+ html,body{overflow-x:clip}
+ .wrap{width:calc(100% - 32px)}
+ nav{min-height:64px;gap:10px}
+ .logo{font-size:15px;gap:8px;white-space:nowrap}
+ .mark{width:34px;height:34px;border-radius:9px;flex:0 0 auto}
+ nav .btn.start-project{min-height:44px;padding:0 10px 0 14px;font-size:13px;white-space:nowrap}
+ nav .btn.start-project .arrow-chip{width:22px;height:22px;margin-left:6px}
+ .hero{padding:56px 0 64px;background:radial-gradient(circle at 108% 104%,rgba(147,197,253,.5),transparent 46%),linear-gradient(165deg,#000 0%,#05070c 68%,#dbeafe 96%,#93c5fd 112%)}
+ .hero-grid{gap:36px}
+ h1{font-size:clamp(38px,11vw,44px)}
+ .lead{font-size:17px;line-height:1.7;margin-bottom:32px}
+ .hero .actions{gap:12px}
+ .proof{font-size:14.5px;line-height:1.6}
+ .browser{transform:none}
+ .preview{padding:24px 20px}
+ .preview h2{font-size:28px;line-height:1.18}
+ section{padding:64px 0}
+ h2.title{font-size:clamp(30px,8.5vw,36px)}
+ .carousel{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px;gap:16px}
+ .carousel .card{flex-basis:min(340px,86vw)}
+ .preview-link{height:440px}
+ .preview-link .live-dot{left:12px;top:12px;font-size:10.5px;padding:5px 9px}
+ .preview-link .open-pill{right:12px;top:46px;font-size:11.5px;padding:6px 10px}
+ .sample-overlay{padding:84px 18px 18px}
+ .sample-overlay h3{font-size:25px}
+ .sample-overlay p{font-size:15px}
+ .service{padding:36px 22px 24px}
+ .offer{padding:28px 22px;gap:24px;border-radius:20px}
+ .offer .btn.start-project{width:100%;min-height:52px;font-size:15px}
+ .steps{gap:24px}
+ .about{gap:28px}
+ .portrait{width:min(400px,100%);margin:auto}
+ .portrait figcaption{padding:64px 20px 18px}
+ .portrait figcaption strong{font-size:24px}
+ .contact .actions .btn.start-project{width:100%;max-width:360px;min-height:52px;font-size:15px}
+ .map-section{height:380px}
+ .footer-bottom{gap:14px}
+ .footer-actions{flex-wrap:wrap}
+ .social-square{width:42px;height:42px}
+ .back-top{padding:11px 16px}
+}
+@media(max-width:380px){
+ .logo{font-size:14px}
+ .mark{width:32px;height:32px}
+ nav .btn.start-project{font-size:12.5px;padding-left:12px}
+ h1{font-size:37px}
+ .eyebrow{font-size:11px;padding:6px 10px}
+ .carousel .card{flex-basis:88vw}
+ .preview-link{height:420px}
+ .map-section{height:340px}
+}
+/* Dotun mobile header and hero order */
+@media(max-width:640px){
+ .logo{font-size:0;gap:0}
+ .logo .mark{font-size:15px}
+ nav .btn.start-project{min-height:38px;height:38px;padding:0 8px 0 13px;font-size:12.5px}
+ nav .btn.start-project .arrow-chip{width:20px;height:20px;margin-left:5px;font-size:11px}
+ .hero-grid>.browser{order:-1}
+ .hero .actions{justify-content:center;align-items:center;gap:14px;flex-wrap:wrap}
+ .hero .actions .btn.hero-btn{width:auto;max-width:100%;justify-content:center;padding-left:20px}
+}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
